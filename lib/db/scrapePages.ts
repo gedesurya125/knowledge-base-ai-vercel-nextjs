@@ -10,7 +10,7 @@ const fetchSitemapToJson = async () => {
 
   if (!sitemapUrl) return null;
   try {
-    const response = await fetch(sitemapUrl);
+    const response = await fetch(sitemapUrl, { cache: "no-store" });
     const xmlString = await response.text();
     const jsonString = xml2json(xmlString, { compact: true, spaces: 2 });
     return JSON.parse(jsonString);
@@ -62,7 +62,7 @@ export const scrapPage = async (params?: { forceReplace?: boolean }) => {
   }
   console.log("Done Fetching");
 
-  return rows.map((row) => row.content).join("\n");
+  return rows.map((row) => row.content).join("\n\n\n");
   // return sitemapJson;
 };
 
